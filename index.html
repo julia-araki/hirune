@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>宿 ひるね｜秋田県男鹿市の宿</title>
+  <meta name="description" content="秋田県男鹿市にある宿「ひるね」。一棟貸し・個室・ドミトリー。子連れ歓迎。無人チェックインで自由に、男鹿をじぶんらしく楽しむ滞在を。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream: #F6F1E9; --cream-light: #FBF8F3; --ink: #27221A;
+      --brown: #7A6248; --brown-light: #C4B49E; --sand: #E8DFD0;
+      --sage: #8A9E8C; --white: #FEFCF9;
+      --serif: 'Noto Serif JP', serif; --sans: 'Noto Sans JP', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); background: var(--cream-light); color: var(--ink); line-height: 1.8; font-size: 15px; font-weight: 300; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 20px 48px; background: rgba(251,248,243,0.93); backdrop-filter: blur(8px); border-bottom: 1px solid var(--sand); }
+    .nav-logo { font-family: var(--serif); font-size: 18px; font-weight: 400; letter-spacing: 0.12em; color: var(--ink); text-decoration: none; }
+    .nav-logo span { display: block; font-size: 10px; font-family: var(--sans); font-weight: 300; letter-spacing: 0.2em; color: var(--brown); margin-top: 2px; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { font-size: 12px; letter-spacing: 0.15em; color: var(--ink); text-decoration: none; opacity: 0.65; transition: opacity 0.2s; }
+    .nav-links a:hover { opacity: 1; }
+    .nav-reserve { background: var(--ink) !important; color: var(--cream-light) !important; opacity: 1 !important; padding: 10px 20px; }
+    .nav-reserve:hover { background: var(--brown) !important; }
+
+    /* HERO */
+    .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 72px; }
+    .hero-left { position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 80px 64px; }
+    .hero-left img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .hero-left::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.05) 20%, rgba(15,10,5,0.7) 100%); }
+    .hero-left-text { position: relative; z-index: 2; }
+    .hero-tag { font-size: 11px; letter-spacing: 0.25em; color: rgba(255,255,255,0.65); margin-bottom: 16px; display: block; }
+    .hero-subtitle p { font-family: var(--serif); font-size: 14px; color: rgba(255,255,255,0.88); letter-spacing: 0.1em; line-height: 2.2; }
+    .hero-right { padding: 80px 64px; display: flex; flex-direction: column; justify-content: center; background: var(--cream-light); }
+    .hero-eyebrow { font-size: 11px; letter-spacing: 0.3em; color: var(--brown); margin-bottom: 32px; }
+    .hero-copy { font-family: var(--serif); font-size: clamp(28px, 3.5vw, 44px); font-weight: 300; line-height: 1.7; letter-spacing: 0.08em; margin-bottom: 32px; }
+    .hero-desc { font-size: 14px; line-height: 2.1; opacity: 0.72; max-width: 380px; margin-bottom: 48px; }
+    .btn-group { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary { display: inline-block; background: var(--ink); color: var(--cream-light); padding: 14px 32px; font-size: 12px; letter-spacing: 0.2em; text-decoration: none; transition: background 0.2s; font-family: var(--sans); }
+    .btn-primary:hover { background: var(--brown); }
+    .btn-secondary { display: inline-block; border: 1px solid var(--brown-light); color: var(--brown); padding: 14px 32px; font-size: 12px; letter-spacing: 0.2em; text-decoration: none; transition: all 0.2s; }
+    .btn-secondary:hover { border-color: var(--brown); background: var(--sand); }
+
+    /* SECTIONS */
+    section { padding: 96px 48px; }
+    .section-inner { max-width: 1000px; margin: 0 auto; }
+    .section-label { font-size: 10px; letter-spacing: 0.35em; color: var(--brown); text-transform: uppercase; margin-bottom: 24px; display: block; }
+    .section-title { font-family: var(--serif); font-size: clamp(24px, 3vw, 36px); font-weight: 300; letter-spacing: 0.1em; line-height: 1.6; margin-bottom: 24px; }
+    .section-lead { font-size: 14px; line-height: 2; opacity: 0.78; max-width: 560px; }
+
+    /* FEATURES */
+    #features { background: var(--white); }
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 52px; margin-top: 64px; }
+    .feature-divider { width: 32px; height: 1px; background: var(--brown-light); margin-bottom: 20px; }
+    .feature-num { font-size: 11px; letter-spacing: 0.2em; color: var(--brown-light); margin-bottom: 16px; display: block; }
+    .feature-title { font-family: var(--serif); font-size: 17px; font-weight: 400; letter-spacing: 0.08em; margin-bottom: 12px; line-height: 1.65; }
+    .feature-text { font-size: 13px; line-height: 2.1; opacity: 0.72; }
+
+    /* ROOMS */
+    #rooms { background: var(--cream); padding-bottom: 0; }
+    .rooms-intro { max-width: 1000px; margin: 0 auto; padding-bottom: 48px; }
+    .rooms-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3px; }
+    .room-card { position: relative; overflow: hidden; display: flex; flex-direction: column; }
+    .room-card-img-wrap { position: relative; min-height: 400px; overflow: hidden; }
+    .room-card:first-child .room-card-img-wrap { min-height: 540px; }
+    .room-card-img-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 0.7s ease; }
+    .room-card:hover .room-card-img-wrap img { transform: scale(1.04); }
+    .room-card-inner { position: absolute; bottom: 0; left: 0; right: 0; padding: 32px 24px; background: linear-gradient(to top, rgba(12,8,4,0.9) 0%, transparent 100%); color: white; }
+    .room-type { font-size: 10px; letter-spacing: 0.25em; opacity: 0.6; margin-bottom: 8px; }
+    .room-name { font-family: var(--serif); font-size: 19px; font-weight: 400; letter-spacing: 0.1em; margin-bottom: 10px; }
+    .room-desc { font-size: 12px; line-height: 1.8; opacity: 0.78; margin-bottom: 16px; }
+    .room-link { font-size: 11px; letter-spacing: 0.18em; color: rgba(255,255,255,0.6); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.28); padding-bottom: 2px; transition: all 0.2s; }
+    .room-link:hover { color: white; border-color: white; }
+
+    /* KITCHEN STRIP */
+    .kitchen-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; background: var(--ink); }
+    .kitchen-strip-img { position: relative; overflow: hidden; aspect-ratio: 4/3; }
+    .kitchen-strip-img img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 0.6s ease; display: block; }
+    .kitchen-strip:hover .kitchen-strip-img img { transform: scale(1.03); }
+    .kitchen-strip-caption { position: absolute; bottom: 0; left: 0; right: 0; padding: 20px 24px; background: linear-gradient(to top, rgba(12,8,4,0.82) 0%, transparent 100%); color: white; }
+    .kitchen-strip-caption span { font-size: 10px; letter-spacing: 0.3em; opacity: 0.6; display: block; margin-bottom: 6px; }
+    .kitchen-strip-caption p { font-size: 12px; line-height: 1.75; opacity: 0.85; font-family: var(--serif); letter-spacing: 0.04em; }
+    @media (max-width: 768px) { .kitchen-strip { grid-template-columns: 1fr; } }
+
+    /* FACILITIES STRIP */
+    .facilities-strip { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3px; background: var(--ink); }
+    .facilities-item { position: relative; overflow: hidden; }
+    .facilities-item img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 260px; transition: transform 0.6s ease; }
+    .facilities-item--large img { min-height: 260px; }
+    .facilities-item:hover img { transform: scale(1.04); }
+    .facilities-caption { position: absolute; bottom: 0; left: 0; right: 0; padding: 16px 20px; background: linear-gradient(to top, rgba(12,8,4,0.82) 0%, transparent 100%); color: white; }
+    .facilities-caption span { font-size: 10px; letter-spacing: 0.28em; opacity: 0.6; display: block; margin-bottom: 5px; }
+    .facilities-caption p { font-size: 11px; line-height: 1.7; opacity: 0.82; font-family: var(--serif); letter-spacing: 0.04em; }
+    @media (max-width: 768px) { .facilities-strip { grid-template-columns: 1fr 1fr; } }
+
+    /* BATH STRIP */
+    .bath-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: var(--ink); }
+    .bath-strip-main { position: relative; overflow: hidden; }
+    .bath-strip-main img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 360px; transition: transform 0.6s ease; }
+    .bath-strip-main:hover img { transform: scale(1.03); }
+    .bath-strip-sub { display: grid; grid-template-rows: 1fr 1fr; gap: 3px; }
+    .bath-strip-sub-img { position: relative; overflow: hidden; }
+    .bath-strip-sub-img img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 178px; transition: transform 0.6s ease; }
+    .bath-strip-sub-img:hover img { transform: scale(1.04); }
+    .bath-strip-caption { position: absolute; bottom: 0; left: 0; right: 0; padding: 20px 24px; background: linear-gradient(to top, rgba(12,8,4,0.85) 0%, transparent 100%); color: white; }
+    .bath-strip-caption span { font-size: 10px; letter-spacing: 0.3em; opacity: 0.6; display: block; margin-bottom: 6px; }
+    .bath-strip-caption p { font-size: 12px; line-height: 1.75; opacity: 0.85; font-family: var(--serif); letter-spacing: 0.04em; }
+    .bath-strip-caption--small { padding: 14px 18px; }
+    .bath-strip-caption--small p { font-size: 11px; }
+    @media (max-width: 768px) { .bath-strip { grid-template-columns: 1fr; } .bath-strip-sub { grid-template-rows: auto; grid-template-columns: 1fr 1fr; } }
+
+    /* HOSHI ACCENT */
+    .hoshi-accent { background: var(--white); padding: 56px 48px; display: flex; align-items: center; gap: 48px; max-width: 100%; }
+    .hoshi-accent-inner { max-width: 1000px; margin: 0 auto; display: flex; align-items: center; gap: 48px; width: 100%; }
+    .hoshi-accent-img { width: 110px; height: 110px; object-fit: cover; flex-shrink: 0; }
+    .hoshi-accent-label { font-family: var(--serif); font-size: 15px; letter-spacing: 0.1em; margin-bottom: 8px; color: var(--brown); }
+    .hoshi-accent-text { font-size: 13px; line-height: 2; opacity: 0.7; max-width: 500px; }
+
+    /* STAY */
+    #stay { background: var(--cream-light); }
+    .stay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 64px; }
+    .stay-plan-num { font-size: 52px; font-family: var(--serif); font-weight: 300; color: var(--sand); line-height: 1; margin-bottom: 16px; }
+    .stay-plan-title { font-family: var(--serif); font-size: 20px; font-weight: 400; letter-spacing: 0.08em; margin-bottom: 16px; }
+    .stay-plan-text { font-size: 13px; line-height: 2.1; opacity: 0.73; margin-bottom: 20px; }
+    .stay-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .stay-tag { font-size: 11px; letter-spacing: 0.1em; border: 1px solid var(--brown-light); color: var(--brown); padding: 4px 12px; }
+
+    /* CHECKIN */
+    #checkin { background: var(--ink); color: var(--cream-light); padding: 0; }
+    .checkin-layout { display: grid; grid-template-columns: 1fr 1fr; }
+    .checkin-img-wrap { position: relative; min-height: 540px; overflow: hidden; }
+    .checkin-img-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .checkin-content { padding: 80px 72px; }
+    .checkin-content .section-label { color: var(--brown-light); }
+    .checkin-content .section-title { color: var(--cream-light); }
+    .checkin-content .section-lead { color: rgba(246,241,233,0.72); margin-bottom: 44px; }
+    .checkin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .checkin-box { padding: 28px; border: 1px solid rgba(255,255,255,0.1); }
+    .checkin-box-icon { font-size: 22px; margin-bottom: 14px; }
+    .checkin-box-title { font-family: var(--serif); font-size: 14px; font-weight: 400; letter-spacing: 0.06em; margin-bottom: 10px; color: var(--cream-light); line-height: 1.6; }
+    .checkin-box-text { font-size: 12px; line-height: 2; color: rgba(246,241,233,0.62); }
+    .checkin-note { margin-top: 36px; padding: 20px 28px; border-left: 2px solid var(--brown); font-size: 12px; line-height: 2; color: rgba(246,241,233,0.68); }
+
+    /* CHILD */
+    #child { background: var(--cream); padding: 0; }
+    .child-layout { display: grid; grid-template-columns: 1fr 1fr; }
+    .child-img-wrap { position: relative; min-height: 580px; overflow: hidden; }
+    .child-img-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .child-content { padding: 80px 72px; }
+    .child-badge { display: inline-block; background: var(--sage); color: white; font-size: 11px; letter-spacing: 0.15em; padding: 6px 16px; margin-bottom: 24px; }
+    .child-points { list-style: none; margin-top: 28px; }
+    .child-points li { font-size: 13px; line-height: 1.85; padding: 14px 0; border-bottom: 1px solid var(--sand); display: flex; align-items: flex-start; gap: 12px; }
+    .child-points li::before { content: '—'; color: var(--brown-light); flex-shrink: 0; margin-top: 1px; }
+
+    /* FAQ */
+    #faq { background: var(--white); }
+    .faq-list { margin-top: 56px; }
+    .faq-item { border-bottom: 1px solid var(--sand); }
+    .faq-q { width: 100%; background: none; border: none; display: flex; justify-content: space-between; align-items: center; padding: 24px 0; cursor: pointer; text-align: left; gap: 16px; }
+    .faq-q-text { font-size: 15px; font-family: var(--serif); font-weight: 400; letter-spacing: 0.04em; color: var(--ink); }
+    .faq-icon { color: var(--brown-light); font-size: 20px; flex-shrink: 0; transition: transform 0.3s; line-height: 1; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+    .faq-item.open .faq-a { max-height: 300px; }
+    .faq-a-inner { font-size: 13px; line-height: 2.1; opacity: 0.72; padding: 0 0 24px 0; }
+
+    /* ACCESS */
+    #access { background: var(--cream); }
+    .access-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 56px; align-items: start; }
+    .access-img-wrap { aspect-ratio: 4/3; overflow: hidden; }
+    .access-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .access-block { margin-bottom: 32px; }
+    .access-label { font-size: 10px; letter-spacing: 0.3em; color: var(--brown); margin-bottom: 10px; display: block; }
+    .access-text { font-size: 14px; line-height: 1.95; }
+
+    /* CTA */
+    #cta { background: var(--sand); text-align: center; padding: 120px 48px; }
+    .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* FOOTER */
+    footer { background: var(--ink); color: rgba(246,241,233,0.55); padding: 56px 48px; display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; flex-wrap: wrap; }
+    .footer-brand { font-family: var(--serif); font-size: 16px; color: var(--cream-light); letter-spacing: 0.12em; margin-bottom: 8px; }
+    .footer-sub { font-size: 11px; letter-spacing: 0.2em; color: var(--brown-light); }
+    .footer-links { display: flex; flex-direction: column; gap: 12px; }
+    .footer-links a { font-size: 12px; color: rgba(246,241,233,0.45); text-decoration: none; letter-spacing: 0.1em; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--cream-light); }
+    .footer-copy { font-size: 11px; width: 100%; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.08); color: rgba(246,241,233,0.28); letter-spacing: 0.1em; }
+
+    /* YOUTH PLAN */
+    .youth-plan-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+    .youth-conditions { margin-top: 40px; display: flex; flex-direction: column; gap: 0; }
+    .youth-cond-item { padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.08); display: grid; grid-template-columns: 100px 1fr; gap: 16px; align-items: baseline; }
+    .youth-cond-label { font-size: 10px; letter-spacing: 0.25em; color: var(--brown-light); }
+    .youth-cond-text { font-size: 14px; line-height: 1.85; color: rgba(246,241,233,0.82); }
+    .youth-plan-right { padding: 40px; border: 1px solid rgba(255,255,255,0.1); }
+    .youth-plan-note { font-size: 14px; line-height: 2; color: rgba(246,241,233,0.72); margin-bottom: 32px; font-family: var(--serif); letter-spacing: 0.06em; }
+    .youth-contact { display: flex; flex-direction: column; gap: 0; }
+    .youth-contact-item { display: flex; flex-direction: column; gap: 4px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.08); text-decoration: none; transition: opacity 0.2s; }
+    .youth-contact-item:hover { opacity: 0.7; }
+    .youth-contact-label { font-size: 10px; letter-spacing: 0.28em; color: var(--brown-light); }
+    .youth-contact-val { font-size: 16px; color: var(--cream-light); letter-spacing: 0.05em; font-family: var(--serif); }
+    @media (max-width: 768px) { .youth-plan-inner { grid-template-columns: 1fr; gap: 40px; } .youth-cond-item { grid-template-columns: 80px 1fr; } }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { min-height: 56vw; padding: 40px 24px; }
+      .hero-right { padding: 48px 24px; }
+      section { padding: 64px 20px; }
+      .features-grid { grid-template-columns: 1fr; gap: 40px; }
+      .rooms-grid { grid-template-columns: 1fr; }
+      .room-card-img-wrap { min-height: 280px !important; }
+      .stay-grid { grid-template-columns: 1fr; gap: 48px; }
+      .checkin-layout, .child-layout { grid-template-columns: 1fr; }
+      .checkin-img-wrap, .child-img-wrap { min-height: 260px; }
+      .checkin-content, .child-content { padding: 48px 24px; }
+      .checkin-grid { grid-template-columns: 1fr; }
+      .access-grid { grid-template-columns: 1fr; gap: 40px; }
+      .hoshi-accent-inner { flex-direction: column; }
+      footer { flex-direction: column; gap: 28px; padding: 40px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">宿 ひるね<span>OGA, AKITA</span></a>
+  <ul class="nav-links">
+    <li><a href="#rooms">客室</a></li>
+    <li><a href="#stay">過ごし方</a></li>
+    <li><a href="#child">子連れ</a></li>
+    <li><a href="#checkin">チェックイン</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#access">アクセス</a></li>
+    <li><a href="#youth-plan">若者応援プラン</a></li>
+    <li><a href="#cta" class="nav-reserve">予約する</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <img src="photos/036.jpg" alt="宿ひるね 外観">
+    <div class="hero-left-text">
+      <span class="hero-tag">AKITA / OGA</span>
+      <div class="hero-subtitle">
+        <p>海があって、温泉があって、</p>
+        <p>釣りができて、旨い飯がある。</p>
+        <p>男鹿は、そういう場所です。</p>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <p class="hero-eyebrow">YADO HIRUNE — 秋田県男鹿市</p>
+    <h1 class="hero-copy">男鹿で、<br>暮らすように泊まる。</h1>
+    <p class="hero-desc">ホテルじゃなくていい。旅館でなくてもいい。<br>自分たちのペースで、この土地を楽しむための宿が、男鹿にあります。</p>
+    <div class="btn-group">
+      <a href="#cta" class="btn-primary">空室を確認する</a>
+      <a href="#rooms" class="btn-secondary">客室を見る</a>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-inner">
+    <span class="section-label reveal">About</span>
+    <h2 class="section-title reveal">ひるね、3つのこと。</h2>
+    <p class="section-lead reveal">豪華じゃないけど、不便でもない。<br>ちょうどいい余白がある宿です。</p>
+    <div class="features-grid">
+      <div class="feature-item reveal">
+        <div class="feature-divider"></div>
+        <span class="feature-num">01</span>
+        <h3 class="feature-title">旅人にも、家族にも。<br>それぞれの使い方ができる。</h3>
+        <p class="feature-text">安く気軽に泊まりたい旅人から、子連れでゆっくり過ごしたい家族まで。一棟貸し・個室・ドミトリーと選択肢があるから、じぶんに合ったスタイルで滞在できます。</p>
+      </div>
+      <div class="feature-item reveal">
+        <div class="feature-divider"></div>
+        <span class="feature-num">02</span>
+        <h3 class="feature-title">「泊まる場所」ではなく、<br>「拠点」になる宿。</h3>
+        <p class="feature-text">温泉、サウナ、釣り、道の駅、まちあるき——男鹿は外に出てこそ楽しい場所。ひるねは、そのための拠点です。帰ってきたら、ただゆっくり休める場所でいい。</p>
+      </div>
+      <div class="feature-item reveal">
+        <div class="feature-divider"></div>
+        <span class="feature-num">03</span>
+        <h3 class="feature-title">無人だから、<br>じぶんのペースで動ける。</h3>
+        <p class="feature-text">チェックインもチェックアウトも無人対応。誰かの目を気にせず、時間に縛られず、気軽に出入りできます。不安な方には、事前にスタッフが丁寧にご説明します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section id="rooms">
+  <div class="rooms-intro">
+    <span class="section-label reveal">Rooms</span>
+    <h2 class="section-title reveal">泊まり方を、選ぶ。</h2>
+    <p class="section-lead reveal">一棟貸し・個室・ドミトリー。人数や目的に合った客室をどうぞ。</p>
+  </div>
+  <div class="rooms-grid">
+    <div class="room-card reveal">
+      <div class="room-card-img-wrap">
+        <img src="photos/001.jpg" alt="一棟貸し リビング">
+        <div class="room-card-inner">
+          <p class="room-type">ICHITOU GASHI</p>
+          <h3 class="room-name">一棟貸し</h3>
+          <p class="room-desc">家族や仲間と、まるごと一棟を使う滞在。キッチンがあるから、釣った魚も炊きたてのご飯も、ここで楽しめる。</p>
+          <a href="#cta" class="room-link">空室を確認する →</a>
+        </div>
+      </div>
+    </div>
+    <div class="room-card reveal">
+      <div class="room-card-img-wrap">
+        <img src="photos/017.jpg" alt="個室 ベッドルーム">
+        <div class="room-card-inner">
+          <p class="room-type">PRIVATE ROOM</p>
+          <h3 class="room-name">個室</h3>
+          <p class="room-desc">カップルや少人数で。プライベートを保ちながら、手軽に泊まれる。</p>
+          <a href="#cta" class="room-link">空室を確認する →</a>
+        </div>
+      </div>
+    </div>
+    <div class="room-card reveal">
+      <div class="room-card-img-wrap">
+        <img src="photos/038.jpg" alt="ゲストハウス 外観">
+        <div class="room-card-inner">
+          <p class="room-type">DORMITORY</p>
+          <h3 class="room-name">ドミトリー</h3>
+          <p class="room-desc">ひとり旅に。コストを抑えて、男鹿を思いっきり楽しみたい人へ。</p>
+          <a href="#cta" class="room-link">空室を確認する →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Kitchen strip -->
+  <div class="kitchen-strip">
+    <div class="kitchen-strip-img">
+      <img src="photos/kitchen.jpg" alt="一棟貸し キッチン">
+      <div class="kitchen-strip-caption">
+        <span>Kitchen</span>
+        <p>炊飯器、電子レンジ、調理器具——<br>自炊に必要なものが揃っています。</p>
+      </div>
+    </div>
+    <div class="kitchen-strip-img">
+      <img src="photos/kitchen_detail.jpg" alt="キッチン 調味料・タオル">
+      <div class="kitchen-strip-caption">
+        <span>Details</span>
+        <p>調味料、タオル、アメニティも備え付け。<br>手ぶらに近い感覚で使えます。</p>
+      </div>
+    </div>
+    <div class="kitchen-strip-img">
+      <img src="photos/001.jpg" alt="一棟貸し リビング">
+      <div class="kitchen-strip-caption">
+        <span>Living</span>
+        <p>畳の上でくつろぐ時間。<br>男鹿での「うち」になる場所。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bathroom strip -->
+  <div class="bath-strip">
+    <div class="bath-strip-main">
+      <img src="photos/shower.jpg" alt="シャワールーム">
+      <div class="bath-strip-caption">
+        <span>Shower Room</span>
+        <p>レインシャワー付きのシャワールーム。<br>男鹿の温泉から帰ってきた夜も、ここで整えられます。</p>
+      </div>
+    </div>
+    <div class="bath-strip-sub">
+      <div class="bath-strip-sub-img">
+        <img src="photos/amenity2.jpg" alt="アメニティ">
+        <div class="bath-strip-caption bath-strip-caption--small">
+          <span>Amenity</span>
+          <p>シャンプー・コンディショナー・ボディウォッシュ完備。</p>
+        </div>
+      </div>
+      <div class="bath-strip-sub-img">
+        <img src="photos/toilet.jpg" alt="トイレ">
+        <div class="bath-strip-caption bath-strip-caption--small">
+          <span>Toilet</span>
+          <p>温水洗浄便座。清潔に整えています。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Facilities strip -->
+  <div class="facilities-strip">
+    <div class="facilities-item facilities-item--large">
+      <img src="photos/washbasin.jpg" alt="洗面台">
+      <div class="facilities-caption">
+        <span>Washroom</span>
+        <p>グリーンタイル＋木のカウンター。<br>朝の支度が、少し気持ちいい場所。</p>
+      </div>
+    </div>
+    <div class="facilities-item">
+      <img src="photos/sink_detail.jpg" alt="洗面台 ディテール">
+      <div class="facilities-caption">
+        <span>Detail</span>
+        <p>ハンドソープ・ティッシュ完備。</p>
+      </div>
+    </div>
+    <div class="facilities-item">
+      <img src="photos/dryer.jpg" alt="洗濯機・乾燥機">
+      <div class="facilities-caption">
+        <span>Washer &amp; Dryer</span>
+        <p>洗濯機＋乾燥機あり。<br>連泊や長旅も安心です。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hoshi-accent">
+    <div class="hoshi-accent-inner">
+      <img src="photos/hoshi.jpg" alt="部屋名プレート「星」" class="hoshi-accent-img">
+      <div>
+        <p class="hoshi-accent-label">ひるねの部屋には、それぞれ名前があります。</p>
+        <p class="hoshi-accent-text">なまはげの文様からインスピレーションを受けた木のプレートが、それぞれの部屋の入口に。男鹿の土地のものが、さりげなくそこにあります。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAY -->
+<section id="stay">
+  <div class="section-inner">
+    <span class="section-label reveal">How to Stay</span>
+    <h2 class="section-title reveal">ひるねでの、<br>時間の使い方。</h2>
+    <p class="section-lead reveal">男鹿には、楽しみ方がたくさんあります。どんな旅にしたいかで、日程を組んでみてください。</p>
+    <div class="stay-grid">
+      <div class="stay-plan reveal">
+        <div class="stay-plan-num">01</div>
+        <h3 class="stay-plan-title">食と温泉の旅</h3>
+        <p class="stay-plan-text">朝は男鹿の海で釣り。道の駅で買った地場食材を一棟貸しのキッチンで調理して、家族みんなで食卓を囲む。夜は近くの温泉でのんびり。秋田のお米と男鹿の味、ただそれだけで十分な旅になります。</p>
+        <div class="stay-tags"><span class="stay-tag">釣り</span><span class="stay-tag">道の駅</span><span class="stay-tag">キッチン調理</span><span class="stay-tag">温泉</span></div>
+      </div>
+      <div class="stay-plan reveal">
+        <div class="stay-plan-num">02</div>
+        <h3 class="stay-plan-title">サウナとまちあるき</h3>
+        <p class="stay-plan-text">男鹿には個性のある温泉・サウナ施設があります。チェックインは自由な時間でいいから、昼間はしっかり観光して、夕方にサウナへ。整ったあとにドミトリーで寝るだけ。ひとり旅にちょうどいい使い方です。</p>
+        <div class="stay-tags"><span class="stay-tag">サウナ</span><span class="stay-tag">まちあるき</span><span class="stay-tag">ひとり旅</span></div>
+      </div>
+      <div class="stay-plan reveal">
+        <div class="stay-plan-num">03</div>
+        <h3 class="stay-plan-title">子連れでゆっくり</h3>
+        <p class="stay-plan-text">子どもたちが走り回れる一棟貸し。周りへの気遣いなく、自分たちのペースで過ごせます。昼間は男鹿半島を探索して、夜は家族だけの食卓へ。そんな家族旅行が、ひるねなら叶います。</p>
+        <div class="stay-tags"><span class="stay-tag">子連れ歓迎</span><span class="stay-tag">一棟貸し</span><span class="stay-tag">家族旅行</span></div>
+      </div>
+      <div class="stay-plan reveal">
+        <div class="stay-plan-num">04</div>
+        <h3 class="stay-plan-title">はじめての男鹿</h3>
+        <p class="stay-plan-text">男鹿半島、なまはげの文化、地元の食。はじめて訪れる人でも、ひるねを拠点にすれば男鹿の魅力がぐっと身近になります。観光スポットの情報もお伝えできるので、まずは気軽にご相談を。</p>
+        <div class="stay-tags"><span class="stay-tag">はじめての男鹿</span><span class="stay-tag">なまはげ</span><span class="stay-tag">地元グルメ</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKIN -->
+<section id="checkin">
+  <div class="checkin-layout">
+    <div class="checkin-img-wrap">
+      <img src="photos/033.jpg" alt="ひるね 玄関ドア">
+    </div>
+    <div class="checkin-content">
+      <span class="section-label reveal">Check-in</span>
+      <h2 class="section-title reveal">無人チェックイン、<br>だから自由です。</h2>
+      <p class="section-lead reveal">「誰かに合わせなくていい」という気楽さ。それが、ひるねのチェックインです。</p>
+      <div class="checkin-grid">
+        <div class="checkin-box reveal">
+          <div class="checkin-box-icon">🔑</div>
+          <h3 class="checkin-box-title">自分のペースで、入れる。</h3>
+          <p class="checkin-box-text">受付で待たなくていい。観光帰りに遅くなっても、早起きして出かけるのも自由。時間に縛られない滞在が、ここでは当たり前です。</p>
+        </div>
+        <div class="checkin-box reveal">
+          <div class="checkin-box-icon">💬</div>
+          <h3 class="checkin-box-title">不安なら、事前に聞いてください。</h3>
+          <p class="checkin-box-text">予約後にスタッフが丁寧にご説明します。当日戸惑わないよう、しっかりお伝えしますので、はじめての方もご安心ください。</p>
+        </div>
+      </div>
+      <div class="checkin-note reveal">
+        <strong style="color:rgba(246,241,233,0.9);font-weight:400;">チェックイン目安：15:00〜　チェックアウト目安：10:00</strong><br>
+        ご都合に合わせて調整できる場合があります。お気軽にご相談ください。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHILD -->
+<section id="child">
+  <div class="child-layout">
+    <div class="child-img-wrap">
+      <img src="photos/040.jpg" alt="宿ひるね 一棟貸し">
+    </div>
+    <div class="child-content">
+      <span class="section-label reveal">For Families</span>
+      <span class="child-badge reveal">子連れ、大歓迎です。</span>
+      <h2 class="section-title reveal">一棟貸しは、<br>子連れ旅行と相性がいい。</h2>
+      <p class="section-lead reveal">周りへの気遣い、時間のしばり——そういうものを、一棟貸しならぜんぶ手放せます。</p>
+      <ul class="child-points reveal">
+        <li>一棟まるごとだから、子どもの声や動きを気にしなくていい</li>
+        <li>キッチンがあるから、子どもの食事を自分で作れる</li>
+        <li>道の駅で買った地場食材や、炊きたての秋田米を食卓に</li>
+        <li>釣った魚を一緒に調理する体験が、旅の思い出になる</li>
+        <li>無人チェックインだから、子連れの荷物が多くても焦らない</li>
+        <li>男鹿半島の自然やなまはげ文化など、子どもと楽しめることが近くにある</li>
+      </ul>
+      <div style="margin-top:36px;" class="reveal">
+        <a href="#cta" class="btn-primary">一棟貸しの空室を確認する</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- YOUTH PLAN -->
+<section id="youth-plan" style="background:var(--ink);color:var(--cream-light);padding:96px 48px;">
+  <div class="section-inner">
+    <div class="youth-plan-inner">
+      <div class="youth-plan-left">
+        <span class="section-label reveal" style="color:var(--brown-light);">Special Plan</span>
+        <h2 class="section-title reveal" style="color:var(--cream-light);">若者応援プラン</h2>
+        <p class="section-lead reveal" style="color:rgba(246,241,233,0.75);">
+          予算が限られていても、男鹿に来てほしい。<br>
+          そういう気持ちで、このプランをつくりました。
+        </p>
+        <div class="youth-conditions reveal">
+          <div class="youth-cond-item">
+            <span class="youth-cond-label">対象</span>
+            <p class="youth-cond-text">4名以上のグループ</p>
+          </div>
+          <div class="youth-cond-item">
+            <span class="youth-cond-label">期間</span>
+            <p class="youth-cond-text">2泊以上〜</p>
+          </div>
+          <div class="youth-cond-item">
+            <span class="youth-cond-label">カスタマイズ内容</span>
+            <p class="youth-cond-text">アメニティなし・退出時の清掃を自分たちで行うことで、宿泊費を大幅に抑えられます。予算に合わせて柔軟に相談に応じます。</p>
+          </div>
+        </div>
+      </div>
+      <div class="youth-plan-right reveal">
+        <p class="youth-plan-note">まずはお気軽にご連絡ください。<br>予算・人数・日程を教えてもらえれば、できる限り一緒に考えます。</p>
+        <div class="youth-contact">
+          <a href="/cdn-cgi/l/email-protection#d8b0b1aaadb6bd98b1b6bdacb7b9bfb9aebdf6bbb7b5" class="youth-contact-item">
+            <span class="youth-contact-label">メール</span>
+            <span class="youth-contact-val"><span class="__cf_email__" data-cfemail="98f0f1eaedf6fdd8f1f6fdecf7f9fff9eefdb6fbf7f5">[email&#160;protected]</span></span>
+          </a>
+          <a href="tel:050-1721-4242" class="youth-contact-item">
+            <span class="youth-contact-label">電話</span>
+            <span class="youth-contact-val">050-1721-4242</span>
+          </a>
+        </div>
+        <a href="/cdn-cgi/l/email-protection#b0d8d9c2c5ded5f0d9ded5c4dfd1d7d1c6d59ed3dfdd" class="btn-primary" style="margin-top:36px;display:inline-block;background:var(--brown);border:none;">このプランについて問い合わせる</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-inner">
+    <span class="section-label reveal">FAQ</span>
+    <h2 class="section-title reveal">よくあるご質問</h2>
+    <p class="section-lead reveal">泊まる前の「？」を、ここで解消してください。</p>
+    <div class="faq-list">
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">チェックインはどうやってするの？</span><span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">チェックインはセルフで完結します。予約後に詳しい手順をご案内します。はじめての方や不安な方は、スタッフにご連絡いただければ事前に丁寧にご説明しますので、安心してお越しください。</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">無人対応が不安です。サポートはありますか？</span><span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">はい、あります。予約後に「不安なので教えてほしい」とご連絡いただければ、スタッフが丁寧に対応します。チェックイン方法・鍵の操作・施設の使い方など、当日困らないようにしっかりお伝えします。</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">子どもと一緒に泊まれますか？</span><span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">もちろんです。子連れのご家族を大歓迎しています。特に一棟貸しは、周りに気兼ねなく自分たちのペースで過ごせるため、子連れ旅行にとても向いています。赤ちゃんや小さなお子様連れのご家族もお気軽にどうぞ。</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">駐車場はありますか？</span><span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">はい、駐車場をご用意しています。複数台でのご来訪はご予約時にご相談ください。</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">食事はついていますか？</span><span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">食事の提供はありません（素泊まりスタイルです）。一棟貸しにはキッチンが備わっているので、道の駅で買った食材や釣った魚を自分で調理して楽しむことができます。近くに地元の食堂や飲食店もあります。</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">アメニティはどんなものがありますか？</span><span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">タオル・シャンプー・ボディーソープなど基本的なアメニティはご用意しています。ゲストハウス（個室・ドミトリー）はシンプルな構成で、その分、近くの温泉やサウナとの組み合わせを楽しんでいただくスタイルです。</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">キャンセルポリシーを教えてください。</span><span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">キャンセルポリシーは予約プラットフォームごとに異なります。ご予約の際に表示されるポリシーをご確認ください。</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">近くに温泉やサウナはありますか？</span><span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">はい、男鹿市内にいくつかの温泉・入浴施設があります。男鹿温泉郷には日帰り入浴できる施設もあり、サウナ好きの方にも楽しんでいただけます。詳しい情報はチェックイン後にご案内します。</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">釣りはどこでできますか？</span><span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">男鹿半島は釣りのスポットが豊富です。磯釣りや堤防釣りなど、さまざまな釣り方が楽しめます。釣った魚は一棟貸しのキッチンで調理することもできます。釣り場の情報はスタッフにお聞きください。</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">近くに買い物できる場所はありますか？</span><span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">道の駅や地元のスーパーが近くにあります。秋田の地場食材や新鮮な海産物を手に入れるなら、道の駅がおすすめです。一棟貸しのキッチンで調理すれば、男鹿らしい食の体験が楽しめます。</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCESS -->
+<section id="access">
+  <div class="section-inner">
+    <span class="section-label reveal">Access</span>
+    <h2 class="section-title reveal">アクセス</h2>
+    <p class="section-lead reveal">秋田市内からも、新幹線＋在来線でも。男鹿は、思ったより近いです。</p>
+    <div class="access-grid">
+      <div class="access-img-wrap reveal"><img src="photos/031.jpg" alt="宿ひるね 外観"></div>
+      <div class="reveal">
+        <div class="access-block">
+          <span class="access-label">住所</span>
+          <p class="access-text">〒010-0500<br>秋田県男鹿市（詳細はご予約後にご案内します）</p>
+        </div>
+        <div class="access-block">
+          <span class="access-label">電車でのアクセス</span>
+          <p class="access-text">JR男鹿線「男鹿駅」よりタクシー、または路線バスをご利用ください。</p>
+        </div>
+        <div class="access-block">
+          <span class="access-label">お車でのアクセス</span>
+          <p class="access-text">秋田市内から約1時間。秋田自動車道・昭和男鹿半島ICよりアクセスできます。無料駐車場あり。</p>
+        </div>
+        <div class="access-block">
+          <span class="access-label">チェックインについて</span>
+          <p class="access-text">チェックインは無人セルフ対応です。詳細は予約確認メールでご案内します。不安な方はお気軽にご連絡ください。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CTA -->
+<section id="cta">
+  <div class="section-inner">
+    <span class="section-label" style="display:block;text-align:center;margin-bottom:24px;">Reserve</span>
+    <h2 class="section-title reveal" style="text-align:center;">男鹿へ、行ってみましょう。</h2>
+    <p class="section-lead reveal" style="text-align:center;margin:0 auto 48px;">ゆっくり、自分たちのペースで。ひるねで、待っています。</p>
+    <div class="cta-buttons reveal">
+      <a href="#" class="btn-primary" style="padding:18px 48px;font-size:13px;">空室を確認する・予約する</a>
+      <a href="#rooms" class="btn-secondary" style="padding:18px 48px;font-size:13px;">まず部屋を見てみる</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <p class="footer-brand">宿 ひるね</p>
+    <p class="footer-sub">秋田県男鹿市</p>
+  </div>
+  <div class="footer-links">
+    <a href="#rooms">客室について</a>
+    <a href="#stay">過ごし方</a>
+    <a href="#child">子連れ向け案内</a>
+    <a href="#checkin">チェックインについて</a>
+    <a href="#faq">よくある質問</a>
+    <a href="#access">アクセス</a>
+  </div>
+  <div class="footer-links">
+    <a href="#">お知らせ</a>
+    <a href="#">お問い合わせ</a>
+    <a href="#">プライバシーポリシー</a>
+  </div>
+  <p class="footer-copy">© 2024 宿 ひるね. All rights reserved.</p>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></sc
